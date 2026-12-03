@@ -8,6 +8,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
       - name: Setup Python with caching
         uses: actions/setup-python@v5
         with:
@@ -15,7 +18,7 @@ jobs:
           cache: pip
           cache-dependency-path: app/requirements.txt
 
-      - name: Install dependencies (for packaging consistency)
+      - name: Install dependencies (для проверки требований)
         run: pip install -r app/requirements.txt
 
       - name: Package code into archive
@@ -41,3 +44,4 @@ jobs:
           tar xzf app.tar.gz
           pip install -r app/requirements.txt
           pytest app/tests -v
+
