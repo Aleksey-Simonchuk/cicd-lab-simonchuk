@@ -48,3 +48,4 @@ jobs:
           tags: |
             ${{ steps.prepare-tags.outputs.IMAGE_TAG_LATEST }}
             ${{ steps.prepare-tags.outputs.IMAGE_TAG_SHA }}
+
