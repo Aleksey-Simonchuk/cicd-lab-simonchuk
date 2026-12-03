@@ -1,4 +1,4 @@
-name: Docker Build and Push (Stable)
+name: Docker Build and Push (DEBUG MODE - NO PUSH)
 
 on:
   push:
@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write
+      packages: write  # Важно оставить, чтобы видеть проблему, если она в правах
 
     steps:
       - name: Checkout code
@@ -34,12 +34,17 @@ jobs:
           echo "IMAGE_TAG_LATEST=ghcr.io/$REPO_LOWER:latest" >> $GITHUB_OUTPUT
           echo "IMAGE_TAG_SHA=ghcr.io/$REPO_LOWER:${{ github.sha }}" >> $GITHUB_OUTPUT
 
-      - name: Build and push Docker image
+      - name: DEBUG: Confirm tags
+        run: |
+          echo "DEBUG: GITHUB_REPOSITORY = ${{ github.repository }}"
+          echo "DEBUG: IMAGE_TAG_LATEST = ${{ steps.prepare-tags.outputs.IMAGE_TAG_LATEST }}"
+          echo "DEBUG: IMAGE_TAG_SHA = ${{ steps.prepare-tags.outputs.IMAGE_TAG_SHA }}"
+
+      - name: Build (NO PUSH)
         uses: docker/build-push-action@v6
         with:
           context: app
-          push: true
+          push: false                # <--- ГЛАВНОЕ ИЗМЕНЕНИЕ: не пытаемся пушить
           tags: |
             ${{ steps.prepare-tags.outputs.IMAGE_TAG_LATEST }}
             ${{ steps.prepare-tags.outputs.IMAGE_TAG_SHA }}
-
