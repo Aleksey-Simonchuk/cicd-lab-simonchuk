@@ -34,12 +34,6 @@ jobs:
           echo "IMAGE_TAG_LATEST=ghcr.io/$REPO_LOWER:latest" >> $GITHUB_OUTPUT
           echo "IMAGE_TAG_SHA=ghcr.io/$REPO_LOWER:${{ github.sha }}" >> $GITHUB_OUTPUT
 
-      - name: DEBUG Confirm tags
-        run: |
-          echo "DEBUG: GITHUB_REPOSITORY = ${{ github.repository }}"
-          echo "DEBUG: IMAGE_TAG_LATEST = ${{ steps.prepare-tags.outputs.IMAGE_TAG_LATEST }}"
-          echo "DEBUG: IMAGE_TAG_SHA = ${{ steps.prepare-tags.outputs.IMAGE_TAG_SHA }}"
-
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
