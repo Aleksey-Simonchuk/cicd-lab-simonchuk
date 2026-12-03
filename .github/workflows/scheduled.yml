@@ -1,0 +1,37 @@
+name: Scheduled and On-Demand Tests
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "Набор тестов"
+        type: choice
+        options: [all, smoke]
+        default: all
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python with caching
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: app/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r app/requirements.txt
+
+      - name: Run Smoke Tests
+        run: pytest app/tests -v -k test_add
+        if: github.event.inputs.suite == 'smoke'
+
+      - name: Run Full Test Suite
+        run: pytest app/tests -v
+        if: github.event_name == 'schedule' || github.event.inputs.suite == 'all'
